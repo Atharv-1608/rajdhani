@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Surfaces and text: white and warm off-white carry the design. */
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-wash: #f8f8f6;
+  --color-line: #e8e8e6;
+  --color-line-strong: #d6d6d2;
+  --color-ink: #171717;
+  --color-ink-2: #404040;
+  /* A shade darker than #737373 so it stays readable on the off-white. */
+  --color-ink-3: #6b6b6b;
+
+  /* The single brand accent: a muted warm amber. */
+  --color-accent: #9a5b1f;
+  --color-accent-strong: #7f4a16;
+  --color-accent-soft: #faf3ea;
+
+  /* Meaning, used only for status. */
+  --color-success: #2f6b4a;
+  --color-success-soft: #eef5f0;
+  --color-success-mark: #2f825a;
+  --color-warning: #805b0c;
+  --color-warning-soft: #faf5e6;
+  --color-warning-mark: #c29230;
+  --color-danger: #a33a37;
+  --color-danger-soft: #faeeed;
+
+  /* Charts */
+  --color-bar: #3d3d3a;
+  --color-chart-cancel: #c9852e;
+
+  --shadow-overlay: 0 16px 48px -16px rgb(23 23 23 / 0.2);
+  --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-weight: 450;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  /* Tailwind's reset removes the dialog's centring. */
+  dialog {
+    margin: auto;
+  }
+
+  dialog::backdrop {
+    background: rgb(23 23 23 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
