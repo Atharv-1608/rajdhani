@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
 
-const PRIVATE = ["/dashboard", "/bookings", "/payments", "/reset-password"];
+const PRIVATE = ["/dashboard", "/bookings", "/payments", "/invoices", "/reset-password"];
 const GUEST_ONLY = ["/login", "/signup", "/forgot-password"];
 
 const within = (path: string, list: string[]) =>

@@ -58,6 +58,20 @@ Both carry `user_id`. A composite foreign key stops a payment pointing at anothe
 Status and payment never change one another. Money is integer paise in code and `numeric` in the database.
 "Today" is the date in India.
 
+## Invoice maker
+
+A client-only feature at `/invoices`. There is no table, API or storage for it.
+
+| Part | Where |
+|---|---|
+| Arithmetic (tax, discount, totals) | `src/lib/invoice/calc.ts` |
+| Page layout, in millimetres | `src/lib/invoice/layout.ts` |
+| PDF output and font loading | `src/lib/invoice/pdf.ts` |
+| Screens | `src/components/invoice` |
+
+The layout step wraps the text and places every line on A4 pages. The on-screen preview and the PDF
+both draw from that one result, in the same embedded font, so they match and page breaks agree.
+
 ## Decisions worth knowing
 
 - **Cache Components is off.** All private pages are per request, and its habit of keeping old pages

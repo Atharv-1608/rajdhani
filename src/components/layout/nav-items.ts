@@ -2,6 +2,7 @@ export const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview" },
   { href: "/bookings", label: "Bookings" },
   { href: "/payments", label: "Payments" },
+  { href: "/invoices", label: "Invoices" },
 ] as const;
 
 export const NEW_BOOKING_HREF = "/bookings/new";

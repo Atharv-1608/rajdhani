@@ -53,6 +53,13 @@ npm run build
 Import the repository into Vercel and add the variables from `.env.example`. Set
 `NEXT_PUBLIC_SITE_URL` to your domain and add that domain to Supabase's redirect URLs.
 
+## Invoice maker
+
+`/invoices` builds an invoice beside a live A4 preview and downloads it as a PDF. It runs entirely in
+the browser: nothing about an invoice is sent to the server or saved anywhere, and a refresh starts
+a new one. It uses the `jspdf` library and a small bundled font (`public/fonts`, Inter under the SIL
+Open Font License) so the rupee sign prints correctly.
+
 ## Photo and font
 
 The house photograph is `public/images/goldie-bhai.webp` (720 x 960). Its description, and the square
