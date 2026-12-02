@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SHARE_PHOTO } from "@/components/brand/dog-photo";
 import "./globals.css";
 
 const TITLE = "Rajdhani · Task & finance manager";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     // JPEG rather than WebP: more apps can show it.
-    images: [{ url: "/images/rajdhani-share.jpg", width: 640, height: 640, alt: "A golden dog with its tongue poking out" }],
+    images: [SHARE_PHOTO],
   },
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
 };

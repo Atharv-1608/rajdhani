@@ -89,7 +89,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
       {bookings.length === 0 && (
         <section className={`${cardClasses} flex flex-col items-center gap-6 p-6 text-center sm:flex-row sm:text-left`}>
-          <Image {...DOG_PHOTO} alt="" sizes="7rem" className="size-28 rounded-lg" />
+          <Image {...DOG_PHOTO} alt="" sizes="7rem" className="size-28 rounded-lg object-cover object-[50%_28%]" />
           <div>
             <h2 className="text-2xl font-medium tracking-[-0.035em]">Add your first booking</h2>
             <p className="mt-1 max-w-md text-ink-2">

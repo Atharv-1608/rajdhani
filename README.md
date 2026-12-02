@@ -55,8 +55,8 @@ Import the repository into Vercel and add the variables from `.env.example`. Set
 
 ## Photo and font
 
-The house photograph is `public/images/rajdhani-labrador.webp` (640 x 640), a lossless copy of the
-supplied image. Its description lives in `src/components/brand/dog-photo.ts`. Font: General Sans,
+The house photograph is `public/images/goldie-bhai.webp` (720 x 960). Its description, and the square
+crop used for link previews, live in `src/components/brand/dog-photo.ts`. Font: General Sans,
 from Fontshare.
 
 How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

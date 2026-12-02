@@ -47,7 +47,7 @@ export default function LandingPage() {
             <a href="#how-it-works" className={navLink}>How it works</a>
           </div>
           <Link href="/login" className={`${navLink} ml-auto`}>Login</Link>
-          <Link href="/signup" className={`${buttonClasses("primary", "sm")} max-[379px]:!hidden`}>
+          <Link href="/signup" className={`${buttonClasses("primary", "sm")} max-[379px]:!hidden!`}>
             Get Started
           </Link>
         </nav>
@@ -72,10 +72,10 @@ export default function LandingPage() {
           <Image
             {...DOG_PHOTO}
             alt={DOG_PHOTO.alt}
-            sizes="(min-width: 1024px) 30rem, (min-width: 520px) 30rem, 100vw"
+            sizes="(min-width: 400px) 24rem, 100vw"
             loading="eager"
             fetchPriority="high"
-            className="mx-auto h-auto w-full max-w-[30rem] rounded-xl lg:mr-0"
+            className="mx-auto h-auto w-full max-w-[24rem] rounded-xl lg:mr-0"
           />
         </section>
 
@@ -98,7 +98,7 @@ export default function LandingPage() {
           <ul className="mt-14 grid gap-x-16 sm:grid-cols-2">
             {features.map((f) => (
               <li key={f.title} className="border-t border-line-strong py-7">
-                <h3 className="text-xl font-medium tracking-[-0.025em]">{f.title}</h3>
+                <h3 className="text-xl font-medium tracking-tight">{f.title}</h3>
                 <p className="mt-2 max-w-sm text-ink-3">{f.text}</p>
               </li>
             ))}
@@ -142,7 +142,7 @@ export default function LandingPage() {
         </section>
 
         <section className={`${container} py-24 text-center sm:py-32`}>
-          <h2 className="text-[clamp(2.25rem,5.5vw,4rem)] leading-[1.02] font-medium tracking-[-0.05em] text-balance">
+          <h2 className="text-[clamp(2.25rem,5.5vw,4rem)] leading-[1.02] font-medium tracking-tighter text-balance">
             Bring your bookings home.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-lg text-ink-3">
