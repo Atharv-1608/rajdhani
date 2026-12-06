@@ -172,6 +172,36 @@ describe("invoice pages", () => {
     }
   });
 
+  it("puts the phone number directly under the business name", () => {
+    const { layout } = build(full());
+    const items = texts(layout.pages[0]);
+    const name = items.find((t) => t.text === "Aanya Mehra Studio")!;
+    const phone = items.find((t) => t.text === "+91 98000 00001")!;
+    expect(phone.x).toBe(name.x);
+    expect(phone.y).toBeGreaterThan(name.y);
+    expect(phone.y - name.y).toBeLessThan(9);
+    // Nothing else sits between them, and it appears only once.
+    expect(items.filter((t) => t.x === name.x && t.y > name.y && t.y < phone.y)).toEqual([]);
+    expect(items.filter((t) => t.text === phone.text)).toHaveLength(1);
+    // It is above the FROM block, which starts lower down.
+    expect(phone.y).toBeLessThan(items.find((t) => t.text === "FROM")!.y);
+  });
+
+  it("keeps the phone number under the name when a logo replaces the header name", () => {
+    const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const { layout } = build({ ...full(), logo: { dataUrl: png, width: 400, height: 200, format: "PNG" } });
+    const rows = texts(layout.pages[0]).filter((t) => t.x === 16 && t.y > 40).map((t) => t.text);
+    const at = rows.indexOf("Aanya Mehra Studio");
+    expect(rows[at + 1]).toBe("+91 98000 00001");
+    expect(rows.filter((t) => t === "+91 98000 00001")).toHaveLength(1);
+  });
+
+  it("shows a phone number even when there is no business name", () => {
+    const { layout } = build({ ...full(), business: { ...full().business, name: "" } });
+    const phone = texts(layout.pages[0]).find((t) => t.text === "+91 98000 00001")!;
+    expect(phone.y).toBeLessThan(30);
+  });
+
   it("flows a long invoice onto more pages, repeating the table heading", () => {
     const rows: [string, string, string, string][] = Array.from({ length: 70 }, (_, i) => [`Service number ${i + 1} with a description`, "1", "1000", "18"]);
     const { layout, calc } = build({ ...full(), items: draftWith(rows).items });

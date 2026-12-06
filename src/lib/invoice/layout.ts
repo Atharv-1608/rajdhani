@@ -85,10 +85,18 @@ export function layoutInvoice(draft: InvoiceDraft, calc: InvoiceCalc, measurer: 
     const h = draft.logo.height * scale;
     add({ kind: "image", x: M, y, w, h, src: draft.logo.dataUrl, format: draft.logo.format });
     headerHeight = h;
-  } else if (business.name) {
-    const lines = wrap(business.name, 100, 15, "semibold");
-    lines.forEach((line, i) => text(line, M, y + i * lineHeight(15), 15, { weight: "semibold" }));
-    headerHeight = lines.length * lineHeight(15);
+  } else {
+    // No logo: the business name stands at the top, with the phone number just beneath it.
+    let at = y;
+    for (const line of business.name ? wrap(business.name, 100, 15, "semibold") : []) {
+      text(line, M, at, 15, { weight: "semibold" });
+      at += lineHeight(15);
+    }
+    if (business.phone) {
+      text(business.phone, M, at, 9.5);
+      at += lineHeight(9.5);
+    }
+    headerHeight = at - y;
   }
 
   text("INVOICE", RIGHT, y, 22, { weight: "semibold", align: "right", color: ACCENT });
@@ -107,12 +115,14 @@ export function layoutInvoice(draft: InvoiceDraft, calc: InvoiceCalc, measurer: 
   type Row = { text: string; weight?: Weight; color?: string };
 
   const fromRows: Row[] = [];
-  if (draft.logo && business.name) {
-    for (const line of wrap(business.name, COLUMN_W, 10, "semibold")) fromRows.push({ text: line, weight: "semibold" });
+  // With a logo the header holds the logo, so the name and the phone number just beneath it start this block.
+  // Without one they are already at the top of the page.
+  if (draft.logo) {
+    if (business.name) for (const line of wrap(business.name, COLUMN_W, 10, "semibold")) fromRows.push({ text: line, weight: "semibold" });
+    if (business.phone) fromRows.push({ text: business.phone });
   }
   if (business.address) for (const line of wrap(business.address, COLUMN_W, 9)) fromRows.push({ text: line });
   if (business.email) fromRows.push({ text: business.email });
-  if (business.phone) fromRows.push({ text: business.phone });
   if (business.gstin) fromRows.push({ text: `GSTIN: ${business.gstin}` });
 
   const clientName = cleanLine(draft.client.name);
