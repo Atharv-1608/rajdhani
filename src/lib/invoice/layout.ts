@@ -9,7 +9,7 @@
  */
 import { formatDate } from "@/lib/dates";
 import { formatInvoiceMoney, formatQuantity } from "@/lib/invoice/currency";
-import { formatPercent, type InvoiceCalc } from "@/lib/invoice/calc";
+import { formatPercent, normalisePan, type InvoiceCalc } from "@/lib/invoice/calc";
 import { cleanBlock, cleanLine, fitText, wrapText, type TextMeasurer } from "@/lib/invoice/text";
 import type { InvoiceDraft } from "@/lib/invoice/types";
 
@@ -217,6 +217,7 @@ export function layoutInvoice(draft: InvoiceDraft, calc: InvoiceCalc, measurer: 
     ["Account no.", cleanLine(draft.payment.accountNumber)],
     ["IFSC", cleanLine(draft.payment.ifsc)],
     ["UPI ID", cleanLine(draft.payment.upi)],
+    ["PAN", cleanLine(normalisePan(draft.payment.pan))],
   ].filter(([, value]) => value);
   const PAYMENT_LABEL_W = 24;
   const paymentRows = payment.flatMap(([label, value]) =>

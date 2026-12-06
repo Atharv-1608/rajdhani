@@ -41,6 +41,12 @@ export interface InvoiceCalc {
 
 const MAX_QUANTITY = 1_000_000;
 
+/** An Indian PAN: five letters, four digits, one letter, such as ABCDE1234F. */
+const PAN_PATTERN = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+
+/** The PAN as it should be printed: trimmed, spaces removed, capitals. */
+export const normalisePan = (input: string) => input.replace(/\s+/g, "").toUpperCase();
+
 type Parsed<T> = { value: T } | { error: string };
 
 export function parseQuantity(input: string): Parsed<number> {
@@ -129,6 +135,9 @@ export function calculateInvoice(draft: InvoiceDraft): InvoiceCalc {
       tax: 0,
     });
   }
+
+  const pan = normalisePan(draft.payment.pan);
+  if (pan && !PAN_PATTERN.test(pan)) errors.pan = "A PAN has 10 characters, like ABCDE1234F";
 
   const subtotal = items.reduce((sum, item) => sum + item.amount, 0);
 

@@ -131,7 +131,7 @@ describe("invoice pages", () => {
     business: { name: "Aanya Mehra Studio", address: "12 Pali Hill\nBandra West, Mumbai 400050", email: "hello@example.com", phone: "+91 98000 00001", gstin: "27ABCDE1234F1Z5" },
     client: { name: "Meera Shah", address: "Juhu, Mumbai", email: "meera@example.com", phone: "", gstin: "", reference: "Wedding, 20 Dec" },
     details: { number: "INV-014", date: "2026-12-02", dueDate: "2026-12-16", placeOfSupply: "Maharashtra (27)", currency: "INR" },
-    payment: { bankName: "HDFC Bank", accountNumber: "50100012345678", ifsc: "HDFC0001234", upi: "aanya@hdfcbank" },
+    payment: { bankName: "HDFC Bank", accountNumber: "50100012345678", ifsc: "HDFC0001234", upi: "aanya@hdfcbank", pan: "" },
     paymentInstructions: "Please pay within 14 days by bank transfer or UPI.",
     notes: "Thank you for choosing us.",
     terms: "Advance is non-refundable.",
@@ -146,6 +146,30 @@ describe("invoice pages", () => {
     }
     expect(text).toContain(formatInvoiceMoney(calc.total, "INR"));
     expect(text.some((t) => t.startsWith("Page "))).toBe(false);
+  });
+
+  it("prints an optional PAN with the bank details, tidied into capitals", () => {
+    const withPan = { ...full(), payment: { ...full().payment, pan: " abcde 1234f " } };
+    const { layout } = build(withPan);
+    const text = allText(layout.pages);
+    expect(calculateInvoice(withPan).errors).toEqual({});
+    // The label and value follow the UPI ID, inside the payment block, and nothing mentions PAN in the From block.
+    const upi = text.indexOf("aanya@hdfcbank");
+    expect(text.slice(upi + 1, upi + 3)).toEqual(["PAN", "ABCDE1234F"]);
+    expect(text.indexOf("PAYMENT DETAILS")).toBeLessThan(text.indexOf("PAN"));
+    expect(text.filter((t) => t.includes("PAN"))).toEqual(["PAN"]);
+    const pan = layout.pages[0].find((p) => p.kind === "text" && p.text === "PAN");
+    const bank = layout.pages[0].find((p) => p.kind === "text" && p.text === "Bank");
+    expect(pan).toMatchObject({ x: bank && "x" in bank ? bank.x : -1 });
+  });
+
+  it("leaves the PAN out when it is blank, and flags one that is not a PAN", () => {
+    expect(allText(build(full()).layout.pages)).not.toContain("PAN");
+    expect(calculateInvoice(full()).errors).toEqual({});
+    for (const bad of ["ABC123", "ABCDE12345", "12345ABCDE", "ABCDE1234FG"]) {
+      const draft = { ...full(), payment: { ...full().payment, pan: bad } };
+      expect(Object.keys(calculateInvoice(draft).errors)).toEqual(["pan"]);
+    }
   });
 
   it("flows a long invoice onto more pages, repeating the table heading", () => {

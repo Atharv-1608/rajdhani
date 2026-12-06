@@ -58,7 +58,8 @@ export interface InvoiceDraft {
   discount: string;
   chargesLabel: string;
   charges: string;
-  payment: { bankName: string; accountNumber: string; ifsc: string; upi: string };
+  /** Bank details and the business's PAN, printed together. */
+  payment: { bankName: string; accountNumber: string; ifsc: string; upi: string; pan: string };
   paymentInstructions: string;
   notes: string;
   terms: string;

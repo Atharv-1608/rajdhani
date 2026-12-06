@@ -26,7 +26,7 @@ export function newInvoice(today: string): InvoiceDraft {
     discount: "",
     chargesLabel: "",
     charges: "",
-    payment: { bankName: "", accountNumber: "", ifsc: "", upi: "" },
+    payment: { bankName: "", accountNumber: "", ifsc: "", upi: "", pan: "" },
     paymentInstructions: "",
     notes: "",
     terms: "",

@@ -209,6 +209,17 @@ export function InvoiceForm({ draft, calc, update }: { draft: InvoiceDraft; calc
         <Field name="pay-account" label="Account number" maxLength={40} {...bind("payment", "accountNumber")} />
         <Field name="pay-ifsc" label="IFSC code" maxLength={20} {...bind("payment", "ifsc")} />
         <Field name="pay-upi" label="UPI ID" maxLength={80} {...bind("payment", "upi")} />
+        <Field
+          name="pay-pan"
+          label="PAN (optional)"
+          autoCapitalize="characters"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="ABCDE1234F"
+          error={calc.errors.pan}
+          value={draft.payment.pan}
+          onChange={(e) => update((d) => ({ ...d, payment: { ...d.payment, pan: e.target.value.replace(/\s+/g, "").toUpperCase().slice(0, 10) } }))}
+        />
         <TextArea name="pay-instructions" label="Payment instructions" rows={3} maxLength={1000} className="sm:col-span-2" {...top("paymentInstructions")} />
       </Section>
 
